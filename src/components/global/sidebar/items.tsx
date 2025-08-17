@@ -1,4 +1,5 @@
 import { SIDEBAR_MENU } from "@/constants/menu";
+import { useTranslation } from "@/hooks/use-translation";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import React from "react";
@@ -9,6 +10,7 @@ type Props = {
 };
 
 const Items = ({ page, slug }: Props) => {
+  const { t } = useTranslation();
   return SIDEBAR_MENU.map((item) => (
     <Link
       key={item.id}
@@ -22,7 +24,7 @@ const Items = ({ page, slug }: Props) => {
       )}
     >
       {item.icon}
-      {item.label}
+      {t(item.label as any)}
     </Link>
   ));
 };
