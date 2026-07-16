@@ -1,5 +1,5 @@
 import React from "react";
-import PaymentButton from "../payment-button";
+import { ZarinpalPayment } from "@/components/payment/zarinpal-payment";
 
 type Props = {};
 
@@ -22,7 +22,7 @@ const UpgradeCard = (props: Props) => {
       <p className="text-[#9B9CA0] font-light text-sm">
         Unlock all features <br /> including AI and more
       </p>
-      <PaymentButton />
+      <ZarinpalPayment />
     </div>
   );
 };
