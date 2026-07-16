@@ -2,6 +2,7 @@
 
 import { PAGE_BREAD_CRUMBS } from "@/constants/pages";
 import { usePaths } from "@/hooks/user-nav";
+import { useTranslation } from "@/hooks/use-translation";
 import { Menu } from "lucide-react";
 import React from "react";
 import Sheet from "../sheet";
@@ -17,6 +18,7 @@ import Search from "./search";
 import { Notifications } from "./notifications";
 import MainBreadCrumb from "../bread-crumbs/main-bread-crumb";
 import GoToAutomationsButton from "../go-to-automations-button";
+import { LanguageSwitcher } from "../language-switcher";
 
 type Props = {
   slug: string;
@@ -24,6 +26,7 @@ type Props = {
 
 const InfoBar = ({ slug }: Props) => {
   const { page } = usePaths();
+  const { t } = useTranslation();
   const currentPage = PAGE_BREAD_CRUMBS.includes(page) || page == slug;
 
   return (
@@ -48,11 +51,11 @@ const InfoBar = ({ slug }: Props) => {
                 <div className="px-3 flex flex-col gap-y-5">
                   <div className="flex gap-x-2">
                     <ClerkAuthState />
-                    <p className="text-[#9B9CA0]">Profile</p>
+                    <p className="text-[#9B9CA0]">{t("Profile")}</p>
                   </div>
                   <div className="flex gap-x-3">
                     <HelpDuoToneWhite />
-                    <p className="text-[#9B9CA0]">Help</p>
+                    <p className="text-[#9B9CA0]">{t("Help")}</p>
                   </div>
                 </div>
                 <SubscriptionPlan type="FREE">
@@ -67,8 +70,12 @@ const InfoBar = ({ slug }: Props) => {
           {/* <CreateAutomation /> */}
           <GoToAutomationsButton />
           <Notifications />
+          <LanguageSwitcher />
         </div>
-        <MainBreadCrumb page={page === slug ? "Home" : page} slug={slug} />
+        <MainBreadCrumb
+          page={page === slug ? t("Home") : page}
+          slug={slug}
+        />
       </div>
     )
   );
